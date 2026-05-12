@@ -1,0 +1,32 @@
+# Environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pkl
+*.npy
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Data (access via HuggingFace)
+*.csv.gz
+data/producthunt/
+data/crunchbase/
+
+# Model binaries
+models/*.pkl

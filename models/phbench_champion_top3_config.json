@@ -1,0 +1,33 @@
+{
+  "model_name": "Top-3 ensemble (new champion)",
+  "components": [
+    "ENS_avg (exp139)",
+    "ENS_ISO (exp138)",
+    "XGB_m21"
+  ],
+  "method": "simple average of 3 ensemble predictions",
+  "feature_set": "fs4_cols (68 features)",
+  "val_ap": 0.1262,
+  "val_f05": 0.2837,
+  "val_auc": 0.8402,
+  "val_ci_95": [
+    0.052,
+    0.225
+  ],
+  "test_ap": 0.0373,
+  "test_f05_at_val_thr": 0.0859,
+  "test_f05_best": 0.0965,
+  "test_auc": 0.8056,
+  "test_ci_95": [
+    0.024,
+    0.072
+  ],
+  "test_p50": 0.1,
+  "test_p100": 0.06,
+  "test_p200": 0.045,
+  "n_test_positives": 103,
+  "n_val_positives": 53,
+  "bootstrap_iterations": 2000,
+  "best_threshold_val": 0.58,
+  "notes": "Top-3 = simple avg(ENS_avg, ENS_ISO, XGB_m21). ENS_avg = avg(model15_LR, model21_XGB, model20_LR). ENS_ISO = ENS_avg \u2192 isotonic calibration (fitted on val). XGB_m21 = model21 XGBClassifier raw probs."
+}

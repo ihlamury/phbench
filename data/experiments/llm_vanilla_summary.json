@@ -1,0 +1,58 @@
+{
+  "run_date": "2026-04-21T16:24:08.718166Z",
+  "type": "LLM-VANILLA",
+  "notes": "No company names, no text. Pure numerical signals. temperature=0. Base rate hint provided.",
+  "n_posts": 6753,
+  "n_positives": 53,
+  "base_rate": 0.0078,
+  "ml_champion": {
+    "name": "ENS_ISO (ML champion)",
+    "ap": 0.113,
+    "f05": 0.2893,
+    "p50": 0.1,
+    "p100": 0.13,
+    "auc": 0.8499
+  },
+  "lr_baseline": {
+    "name": "LR Baseline",
+    "ap": 0.0438,
+    "f05": 0.0453,
+    "p50": 0.1,
+    "p100": 0.06,
+    "auc": 0.8247
+  },
+  "models": [
+    {
+      "model_name": "gemini-3-flash-preview Vanilla",
+      "auc_roc": 0.7129878907350041,
+      "avg_precision": 0.03423930536813408,
+      "precision_at_50": 0.12,
+      "precision_at_100": 0.06,
+      "precision_at_200": 0.055,
+      "f1_at_05": 0.0,
+      "precision_at_05": 0.0,
+      "recall_at_05": 0.0,
+      "n_positives": 53,
+      "n_total": 6753,
+      "base_rate": 0.007848363690211758,
+      "mean_prob": 0.004540811491189101,
+      "overconfidence_ratio": 0.5821553193832181
+    },
+    {
+      "model_name": "gemini-2.5-flash Vanilla",
+      "auc_roc": 0.6970,
+      "avg_precision": 0.0217,
+      "precision_at_50": 0.0,
+      "precision_at_100": 0.06,
+      "precision_at_200": 0.0,
+      "f1_at_05": 0.0,
+      "precision_at_05": 0.0,
+      "recall_at_05": 0.0,
+      "n_positives": 53,
+      "n_total": 6753,
+      "base_rate": 0.007848363690211758,
+      "mean_prob": 0.013,
+      "overconfidence_ratio": 1.7
+    }
+  ]
+}

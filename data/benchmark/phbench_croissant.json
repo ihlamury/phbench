@@ -1,0 +1,100 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "sc": "https://schema.org/"
+  },
+  "@type": "sc:Dataset",
+  "name": "PHBench",
+  "description": "PHBench maps 67,292 featured Product Hunt posts to 528 verified Series A outcomes within 18 months of launch. The dataset spans 2019-2025 and includes 61 engineered features per post.",
+  "url": "https://phbench.com",
+  "version": "1.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "Ihlamur, Y., Griffin, B., & Chen, R. (2026). PHBench: A Benchmark for Predicting Startup Series A Funding from Product Hunt Launch Signals. arXiv:2605.02974.",
+  "datePublished": "2026-05-05",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Yagiz Ihlamur",
+      "affiliation": {"@type": "Organization", "name": "Amazon"}
+    },
+    {
+      "@type": "Person",
+      "name": "Ben Griffin",
+      "affiliation": {"@type": "Organization", "name": "University of Oxford"}
+    },
+    {
+      "@type": "Person",
+      "name": "Rick Chen",
+      "affiliation": {"@type": "Organization", "name": "University of Oxford"}
+    }
+  ],
+  "keywords": [
+    "startup prediction",
+    "venture capital",
+    "Product Hunt",
+    "Series A funding",
+    "binary classification",
+    "imbalanced classification",
+    "social proof",
+    "benchmark dataset"
+  ],
+  "cr:splits": [
+    {
+      "@type": "cr:Split",
+      "name": "train",
+      "description": "Training split with public labels",
+      "cr:records": 47071
+    },
+    {
+      "@type": "cr:Split",
+      "name": "validation",
+      "description": "Validation split with public labels",
+      "cr:records": 6753
+    },
+    {
+      "@type": "cr:Split",
+      "name": "test",
+      "description": "Test split with private held-out labels (scored server-side)",
+      "cr:records": 13468
+    }
+  ],
+  "cr:recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "name": "phbench_public",
+      "description": "Anonymized public splits with 61 engineered features. Test labels are held out.",
+      "cr:field": [
+        {"@type": "cr:Field", "name": "anon_id", "description": "Anonymized post identifier", "dataType": "sc:Text"},
+        {"@type": "cr:Field", "name": "label_series_a_within_18m", "description": "Binary label: 1 if company raised Series A within 18 months of PH launch, 0 otherwise. Hidden for test split.", "dataType": "sc:Integer"},
+        {"@type": "cr:Field", "name": "quarter", "description": "Launch quarter (e.g. 2021_Q3)", "dataType": "sc:Text"},
+        {"@type": "cr:Field", "name": "is_featured", "description": "Whether the post was featured on PH front page", "dataType": "sc:Integer"},
+        {"@type": "cr:Field", "name": "createdAt", "description": "ISO 8601 launch timestamp", "dataType": "sc:Text"},
+        {"@type": "cr:Field", "name": "votesCount", "description": "Total upvotes at time of collection", "dataType": "sc:Integer"},
+        {"@type": "cr:Field", "name": "commentsCount", "description": "Total comments at time of collection", "dataType": "sc:Integer"},
+        {"@type": "cr:Field", "name": "reviewsCount", "description": "Number of reviews", "dataType": "sc:Integer"},
+        {"@type": "cr:Field", "name": "reviewsRating", "description": "Average review rating", "dataType": "sc:Float"},
+        {"@type": "cr:Field", "name": "dailyRank", "description": "Rank on launch day (null if unranked)", "dataType": "sc:Integer"},
+        {"@type": "cr:Field", "name": "weeklyRank", "description": "Rank for the launch week", "dataType": "sc:Integer"},
+        {"@type": "cr:Field", "name": "monthlyRank", "description": "Rank for the launch month", "dataType": "sc:Integer"},
+        {"@type": "cr:Field", "name": "topics", "description": "Pipe-separated topic tags", "dataType": "sc:Text"},
+        {"@type": "cr:Field", "name": "makers_ids", "description": "Pipe-separated maker user IDs", "dataType": "sc:Text"},
+        {"@type": "cr:Field", "name": "makers_followers", "description": "Pipe-separated maker follower counts (scraped 2026, temporal leakage for pre-2024 cohorts)", "dataType": "sc:Text"},
+        {"@type": "cr:Field", "name": "tagline", "description": "Product tagline text", "dataType": "sc:Text"},
+        {"@type": "cr:Field", "name": "description", "description": "Product description (capped at 2000 chars)", "dataType": "sc:Text"}
+      ]
+    }
+  ],
+  "cr:taskType": "classification",
+  "cr:positiveClass": "1",
+  "cr:positiveRate": 0.0078,
+  "rai:dataCollection": "Product Hunt posts collected via PH GraphQL API v2 (2019 Q1 - 2025 Q4). Crunchbase funding records from April 2026 snapshot. Domain-based deterministic linking with 50-domain platform blocklist.",
+  "rai:dataLimitations": "Crunchbase coverage is incomplete for non-US and bootstrapped companies. Domain matching is conservative (exact match only), producing an unknown false-negative rate. Maker follower counts reflect 2026 scrape values, introducing temporal leakage for pre-2024 cohorts. The 2025 cohort has partially-resolved labels due to right-censoring.",
+  "rai:dataBiases": "Geographic bias: Crunchbase over-represents US-based, institutionally-backed companies. Temporal bias: 2020-2021 cohorts have higher positive rates reflecting the VC funding boom, not intrinsically stronger signals. Engagement bias: Product Hunt vote counts partially reflect marketing investment, not just product quality.",
+  "rai:personalSensitiveInformation": "Public splits use salted SHA-256 hashed post IDs. No product names, URLs, or maker identities are included in the anonymized benchmark splits. Raw maker user IDs and follower counts from public PH profiles are included in the full dataset but not in the public benchmark release.",
+  "rai:dataUseCases": "Academic research into startup success prediction, social proof dynamics, and VC market structure. Educational use for ML practitioners learning on real-world imbalanced classification. Evaluation of LLM capabilities on structured numerical prediction tasks.",
+  "rai:dataSocialImpact": "The dataset could improve early-stage deal-flow screening efficiency. Potential negative impact: over-reliance on quantitative signals may disadvantage founders from underrepresented geographies or non-traditional backgrounds not well-captured by Product Hunt engagement metrics.",
+  "rai:hasSyntheticData": "No. All data is collected from real Product Hunt launches and Crunchbase funding records. No synthetic augmentation is applied."
+}

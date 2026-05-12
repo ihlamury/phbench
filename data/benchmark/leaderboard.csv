@@ -1,0 +1,10 @@
+rank,team,model,f05,avg_precision,avg_precision_lift,precision_at_50,precision_at_100,auc_roc,n_total,n_positives,submitted_at,notes
+1,PHBench Authors,Top-3 Ensemble — avg(ENS_avg + ENS_ISO + XGB_m21),0.2837,0.1262,16.2x,0.10,0.08,0.8402,6753,53,2026-04-26 00:00 UTC,"New champion. Val F0.5=0.284 AP=0.126. Test F0.5=0.097 AP=0.037 [0.024 0.072]. 2.2x F0.5 lift over LR on test."
+2,PHBench Authors,ENS_ISO — avg(XGB FS4 + ENS_LR Stack + LR FS6) + isotonic calibration,0.2893,0.1130,14.5x,0.10,0.13,0.8499,6753,53,2026-04-19 00:00 UTC,"Previous champion. P@100=0.13 reflects isotonic calibration artifact; unbiased P@100=0.08."
+3,PHBench Authors,ENS_avg — simple avg(XGB FS4 + ENS_LR Stack + LR FS6),0.2713,0.0940,12.1x,0.08,0.09,0.8358,6753,53,2026-04-19 00:00 UTC,"Simple ensemble average — no calibration"
+4,PHBench Authors,LGBM FS3 + ISO — LightGBM on 34 features + isotonic calibration,0.2475,0.0659,8.5x,0.06,0.08,0.7932,6753,53,2026-04-19 00:00 UTC,"LightGBM with isotonic calibration"
+5,PHBench Authors,XGB FS4 + ISO — XGBoost on 62 features + isotonic calibration,0.2367,0.0737,9.4x,0.07,0.10,0.8448,6753,53,2026-04-19 00:00 UTC,"XGBoost with isotonic calibration"
+6,PHBench Authors,XGB FS4 — XGBoost on 62 features no calibration,0.2229,0.0705,9.0x,0.07,0.10,0.8293,6753,53,2026-04-19 00:00 UTC,"XGBoost baseline — no calibration"
+7,PHBench Authors,LR FS4 — Logistic Regression 62 features (baseline),0.1274,0.0471,6.0x,0.04,0.06,0.8249,6753,53,2026-04-19 00:00 UTC,"Official ML baseline — logistic regression on 62 engineered features"
+8,PHBench Authors,Gemini 3 Flash — vanilla prompt anonymized numerical signals only,0.0000,0.0342,4.4x,0.12,0.06,0.7130,6753,53,2026-04-19 00:00 UTC,"LLM-VANILLA. Zero-shot anonymized. Best P@50=0.12 across all models."
+9,PHBench Authors,Gemini 2.5 Flash — vanilla prompt anonymized numerical signals only,0.0000,0.0217,2.8x,0.00,0.06,0.6970,6753,53,2026-04-19 00:00 UTC,"LLM-VANILLA. Zero-shot anonymized."

@@ -1,0 +1,95 @@
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The abstract leads with test-set results, explicitly labels validation metrics as benchmark reproducibility only, and documents selection bias. All claims are supported by paired bootstrap tests reported in Section 6.3.
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section 3.5 documents Crunchbase coverage bias, domain matching conservatism, announcement vs.\ close date discrepancy, and maker follower temporal leakage. Section 8.3 discusses small positive count, conservative test set, and 2025 cohort right-censoring.
+
+\item {\bf Theory Assumptions and Proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete proof?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper presents an empirical benchmark with no theoretical results.
+
+\item {\bf Experimental Result Reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section 6.1 describes all 144 experiments. Appendix D reports the full experiment log. Code is available at \url{https://github.com/ihlamury/vc-market}.
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Public splits hosted at \url{https://huggingface.co/datasets/ihlamury/phbench} under CC BY 4.0. Code at \url{https://github.com/ihlamury/vc-market}.
+
+\item {\bf Experimental Setting/Details}
+    \item[] Question: Does the paper specify all the training and test details necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section 6.1 describes model families, hyperparameter search, class imbalance handling, and feature sets. Section 4.1 describes split methodology with company-level grouping.
+
+\item {\bf Experiment Statistical Significance}
+    \item[] Question: Does the paper report error bars suitably and correctly?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Bootstrap 95\% CIs reported for all headline AP numbers. Paired bootstrap $p$-values reported in Section 6.3. Overlapping validation CIs explicitly noted in Section 8.3.
+
+\item {\bf Experiments Compute Resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: LLM API models and costs described in Section 7.3. ML experiments run on standard CPU hardware with scikit-learn and XGBoost; no GPU required.
+
+\item {\bf Code Of Ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The dataset uses anonymized post IDs. No private information is released. Limitations and potential biases are documented in Section 3.5.
+
+\item {\bf Broader Impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section 8.1 discusses implications for VC screening. Section 3.5 documents Crunchbase geographic bias favoring US-based companies. Prohibited uses are stated in the data card.
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible use of data/method?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Test labels are withheld and scored server-side. Public splits use salted SHA-256 hashing to anonymize post IDs. Product names, URLs, and maker identities are stripped from all public releases.
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets used in the paper properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Crunchbase data used under academic license. Product Hunt API data collected under public API terms of service. All prior work cited in references.
+
+\item {\bf New Assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Dataset documented with split statistics (Table 2), feature descriptions (Table 3), data card, and contamination audit (Appendix A). Hosted at HuggingFace with Croissant metadata.
+
+\item {\bf Crowdsourcing and Research with Human Subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and details of compensation?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: PHBench is constructed from publicly available Product Hunt API data and Crunchbase funding records. No human subjects research was conducted.
+
+\item {\bf Institutional Review Board (IRB) Approvals or Equivalent for Research with Human Subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No human subjects research was conducted. See item 14.
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this paper?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section 7 describes the full LLM evaluation protocol including models used (Gemini 2.5 Flash, Gemini 3 Flash, Gemini 3.1 Pro), anonymization protocol, prompt template, temperature settings, and thinking budget configuration.
+
+\item {\bf \textit{[Dataset submission only]}  Does the paper include a Croissant metadata file?}
+    \item[] Question: Does the paper include a Croissant metadata file in the supplementary materials in OpenReview?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Croissant metadata file included with the OpenReview submission. Dataset hosted at \url{https://huggingface.co/datasets/ihlamury/phbench}.
+
+\item {\bf \textit{[Dataset submission only]} Does the paper describe how the dataset supports evaluative practice?}
+    \item[] Question: Does the paper describe how the dataset supports evaluative practice, using one or more of the evaluative roles described above (Section 3)?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section 4 defines the evaluation protocol, split methodology, and five-metric harness. Section 1 includes an explicit evaluative role paragraph describing what claims the benchmark supports and under what assumptions.
+
+\end{enumerate}

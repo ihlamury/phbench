@@ -1,0 +1,27 @@
+{
+  "model_family": "ENS_ISO",
+  "feature_set": "STACK",
+  "n_features": 3,
+  "n_base_features": 61,
+  "feature_notes": "maker_tier removed (was feature 20 of 62); now 61 base features",
+  "hyperparams": {
+    "components": "exp115+exp21+exp20",
+    "method": "avg+iso"
+  },
+  "best_threshold": 0.18,
+  "val_metrics": {
+    "avg_precision": 0.112958,
+    "f05_score": 0.246914,
+    "f05_threshold": 0.18,
+    "precision_at_50": 0.16,
+    "precision_at_100": 0.11,
+    "auc_roc": 0.853517
+  },
+  "vs_original_62_feature_champion": {
+    "ap_original": 0.1130,
+    "ap_new": 0.112958,
+    "delta": 0.016058,
+    "pass": false
+  },
+  "notes": "avg(exp115,exp21,exp20) \u2192 isotonic_calibration | maker_tier removed; feature count 62\u219261"
+}
